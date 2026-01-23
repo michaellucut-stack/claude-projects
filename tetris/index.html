@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tetris</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="side-panel-left">
+            <div class="panel-box" id="hold-box">
+                <div class="panel-label">HOLD</div>
+                <canvas id="hold-canvas" width="100" height="80"></canvas>
+            </div>
+        </div>
+
+        <div id="main-area">
+            <canvas id="game-canvas"></canvas>
+            <div id="game-over-overlay" class="hidden">
+                <div class="overlay-content">
+                    <h2>GAME OVER</h2>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button id="restart-btn">PLAY AGAIN</button>
+                </div>
+            </div>
+            <div id="pause-overlay" class="hidden">
+                <div class="overlay-content">
+                    <h2>PAUSED</h2>
+                    <button id="resume-btn">RESUME</button>
+                </div>
+            </div>
+            <div id="start-overlay">
+                <div class="overlay-content">
+                    <h1>TETRIS</h1>
+                    <button id="start-btn">START</button>
+                    <div class="instructions">
+                        <p>Desktop: Arrow keys, Space, C, P</p>
+                        <p>Mobile: Swipe or use buttons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="side-panel-right">
+            <div class="panel-box" id="next-box">
+                <div class="panel-label">NEXT</div>
+                <canvas id="next-canvas" width="100" height="240"></canvas>
+            </div>
+            <div class="panel-box" id="score-box">
+                <div class="panel-label">SCORE</div>
+                <div id="score">0</div>
+            </div>
+            <div class="panel-box" id="level-box">
+                <div class="panel-label">LEVEL</div>
+                <div id="level">1</div>
+            </div>
+            <div class="panel-box" id="lines-box">
+                <div class="panel-label">LINES</div>
+                <div id="lines">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-controls">
+        <div class="control-row">
+            <button class="control-btn" id="btn-hold">HOLD</button>
+            <button class="control-btn" id="btn-rotate">↻</button>
+            <button class="control-btn" id="btn-pause">❚❚</button>
+        </div>
+        <div class="control-row">
+            <button class="control-btn" id="btn-left">◀</button>
+            <button class="control-btn" id="btn-down">▼</button>
+            <button class="control-btn" id="btn-right">▶</button>
+        </div>
+        <div class="control-row">
+            <button class="control-btn wide" id="btn-drop">DROP</button>
+        </div>
+    </div>
+
+    <script src="js/tetromino.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1a1a2e"/>
+
+  <!-- T piece -->
+  <rect x="156" y="96" width="60" height="60" fill="#a855f7"/>
+  <rect x="96" y="156" width="60" height="60" fill="#a855f7"/>
+  <rect x="156" y="156" width="60" height="60" fill="#a855f7"/>
+  <rect x="216" y="156" width="60" height="60" fill="#a855f7"/>
+
+  <!-- I piece -->
+  <rect x="296" y="96" width="60" height="60" fill="#00d4ff"/>
+  <rect x="296" y="156" width="60" height="60" fill="#00d4ff"/>
+  <rect x="296" y="216" width="60" height="60" fill="#00d4ff"/>
+  <rect x="296" y="276" width="60" height="60" fill="#00d4ff"/>
+
+  <!-- L piece -->
+  <rect x="96" y="236" width="60" height="60" fill="#f97316"/>
+  <rect x="96" y="296" width="60" height="60" fill="#f97316"/>
+  <rect x="96" y="356" width="60" height="60" fill="#f97316"/>
+  <rect x="156" y="356" width="60" height="60" fill="#f97316"/>
+
+  <!-- O piece -->
+  <rect x="236" y="356" width="60" height="60" fill="#ffd000"/>
+  <rect x="296" y="356" width="60" height="60" fill="#ffd000"/>
+  <rect x="236" y="416" width="60" height="60" fill="#ffd000"/>
+  <rect x="296" y="416" width="60" height="60" fill="#ffd000"/>
+
+  <!-- S piece -->
+  <rect x="376" y="156" width="60" height="60" fill="#22c55e"/>
+  <rect x="376" y="216" width="60" height="60" fill="#22c55e"/>
+  <rect x="416" y="96" width="60" height="60" fill="#22c55e"/>
+  <rect x="416" y="156" width="60" height="60" fill="#22c55e"/>
+</svg>

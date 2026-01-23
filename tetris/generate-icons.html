@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Icons</title>
+</head>
+<body>
+    <h1>Icon Generator</h1>
+    <p>Click buttons to download icons:</p>
+    <button onclick="generateIcon(192)">Download 192x192</button>
+    <button onclick="generateIcon(512)">Download 512x512</button>
+    <br><br>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        function generateIcon(size) {
+            const canvas = document.getElementById('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, size, size);
+
+            const scale = size / 512;
+            const blockSize = 60 * scale;
+
+            function drawBlock(x, y, color) {
+                ctx.fillStyle = color;
+                ctx.fillRect(x * scale, y * scale, blockSize, blockSize);
+            }
+
+            // T piece (purple)
+            drawBlock(156, 96, '#a855f7');
+            drawBlock(96, 156, '#a855f7');
+            drawBlock(156, 156, '#a855f7');
+            drawBlock(216, 156, '#a855f7');
+
+            // I piece (cyan)
+            drawBlock(296, 96, '#00d4ff');
+            drawBlock(296, 156, '#00d4ff');
+            drawBlock(296, 216, '#00d4ff');
+            drawBlock(296, 276, '#00d4ff');
+
+            // L piece (orange)
+            drawBlock(96, 236, '#f97316');
+            drawBlock(96, 296, '#f97316');
+            drawBlock(96, 356, '#f97316');
+            drawBlock(156, 356, '#f97316');
+
+            // O piece (yellow)
+            drawBlock(236, 356, '#ffd000');
+            drawBlock(296, 356, '#ffd000');
+            drawBlock(236, 416, '#ffd000');
+            drawBlock(296, 416, '#ffd000');
+
+            // S piece (green)
+            drawBlock(376, 156, '#22c55e');
+            drawBlock(376, 216, '#22c55e');
+            drawBlock(416, 96, '#22c55e');
+            drawBlock(416, 156, '#22c55e');
+
+            // Download
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
